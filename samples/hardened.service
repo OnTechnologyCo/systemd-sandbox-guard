@@ -1,0 +1,25 @@
+[Unit]
+Description=Acme Hardened API Worker
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/acme-worker
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+CapabilityBoundingSet=
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+StateDirectory=acme-worker
+MemoryMax=512M
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

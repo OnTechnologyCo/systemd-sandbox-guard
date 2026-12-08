@@ -1,0 +1,11 @@
+[Unit]
+Description=Legacy Exposed Worker
+After=network.target
+
+[Service]
+Type=simple
+User=root
+ExecStart=/usr/local/bin/legacy-worker
+
+[Install]
+WantedBy=multi-user.target

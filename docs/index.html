@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Systemd Sandbox Guard — Linux .service Unit Hardening Auditor</title>
+  <meta name="description" content="100% client-side Linux systemd .service unit sandboxing and privilege hardening auditor modeled on systemd.exec(5) and systemd-analyze security.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="badge">Linux systemd 262 · systemd-analyze security · Seccomp · 100% Client-Side</div>
+      <h1>Systemd Sandbox Guard</h1>
+      <p class="subtitle">Audit Linux <code>.service</code> unit files against 8 <code>systemd.exec(5)</code> sandboxing rules — catching root execution, missing <code>NoNewPrivileges</code>, <code>ProtectSystem=strict</code>, seccomp filters, and memory caps.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/OnTechnologyCo/systemd-sandbox-guard/releases/tag/v1.0.0" target="_blank" rel="noopener">Download CLI v1.0.0</a>
+        <a class="btn secondary" href="https://github.com/OnTechnologyCo/systemd-sandbox-guard" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="toolbar">
+        <h2>Interactive systemd .service Unit Auditor</h2>
+        <div class="btn-group">
+          <button id="loadExposedBtn" class="btn small" type="button">Load Exposed Unit</button>
+          <button id="loadHardenedBtn" class="btn small" type="button">Load Hardened Sandbox Unit</button>
+          <label class="btn small file-label">
+            Open Local .service
+            <input id="fileInput" type="file" accept=".service,.conf,.txt,text/plain">
+          </label>
+        </div>
+      </div>
+
+      <label for="unitInput" class="sr-only">systemd .service Unit Input</label>
+      <textarea id="unitInput" rows="13" spellcheck="false" placeholder="Paste systemd .service unit file here..."></textarea>
+
+      <div class="run-row">
+        <button id="auditBtn" class="btn primary" type="button">Audit .service Unit</button>
+        <span id="metaBadge" class="meta-pill">Directives: —</span>
+      </div>
+
+      <div id="scoreBanner" class="score-banner" role="status" aria-live="polite"></div>
+      <ul id="findingsList" class="findings-list"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>MIT Licensed · Built by <a href="https://github.com/OnTechnologyCo" target="_blank" rel="noopener">OnTechnologyCo</a> · Zero telemetry, zero server uploads.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
